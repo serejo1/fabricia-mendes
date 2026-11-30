@@ -15,8 +15,9 @@
 <header class="top">
 <div class="wrap nav">
 <a class="brand" href="#inicio" aria-label="Fabrícia Mendes, início"><span class="monogram" aria-hidden="true">fm</span><span>Fabrícia Mendes<small>Nutricionista</small></span></a>
-<nav aria-label="Navegação principal"><a href="#sobre">Sobre mim</a><a href="#consulta">A consulta</a><a href="#planos">Planos</a><a href="#avaliacoes">Avaliações</a><a href="#investimento">Investimento</a><a href="#duvidas">Dúvidas</a></nav>
+<nav aria-label="Navegação principal" id="menu-principal"><a href="#sobre">Sobre mim</a><a href="#consulta">A consulta</a><a href="#planos">Planos</a><a href="#avaliacoes">Avaliações</a><a href="#investimento">Investimento</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="button outline" href="#agendar">Agendar consulta <span aria-hidden="true">↗</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </div>
 </header>
 <main id="conteudo">
@@ -127,6 +128,26 @@
 <p class="plan-modal-note">Ao escolher, você fala direto comigo no WhatsApp.</p>
 </dialog>
 
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var header = document.querySelector('.top');
+  if (toggle && header) {
+    toggle.addEventListener('click', function () {
+      var open = header.classList.toggle('menu-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    });
+    header.querySelectorAll('nav a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        header.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menu');
+      });
+    });
+  }
+})();
+</script>
 <script>
 (function () {
   var WHATS = "https://wa.me/5598991360718?text=";
