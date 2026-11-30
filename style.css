@@ -67,3 +67,19 @@
 @media(max-width:980px){.plans{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.plan-modal[open]{animation:none}}
 .plan p.plan-badge{color:#fffaf3} .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px} .review{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:25px;display:flex;flex-direction:column;gap:14px} .review .stars{color:var(--accent);letter-spacing:3px} .review .review-text{color:var(--muted);flex:1} .review .review-author{font-weight:700} .review .review-author small{display:block;font-weight:400;color:var(--muted);margin-top:2px} @media(max-width:980px){.reviews{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+
+/* Menu hamburguer no mobile */
+.nav-toggle{display:none}
+@media(max-width:735px){
+.top .nav{position:relative}
+.nav-toggle{display:grid;place-content:center;gap:4px;width:40px;height:40px;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--paper);cursor:pointer}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.top.menu-open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.top.menu-open .nav-toggle span:nth-child(2){opacity:0}
+.top.menu-open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.top .nav>nav{display:none}
+.top.menu-open .nav>nav{display:flex;flex-direction:column;align-items:stretch;order:3;width:100%;gap:0;overflow-x:visible;white-space:normal;font-size:.95rem;padding:4px 0 10px}
+.top.menu-open .nav>nav a{padding:11px 2px;border-bottom:1px solid var(--line)}
+.top.menu-open .nav>nav a:last-child{border-bottom:0}
+.top .button span{display:none}
+}
